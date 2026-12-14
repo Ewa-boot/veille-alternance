@@ -40,7 +40,13 @@ def request_json(url, *, method="GET", params=None, data=None, headers=None,
                 return json.loads(brut) if brut.strip() else None
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and tentative < retries:
-                time.sleep(2 * (tentative + 1))
+                attente = 2 * (tentative + 1)
+                if e.code == 429:  # limite de débit : attendre ce que demande le serveur
+                    try:
+                        attente = max(int(e.headers.get("Retry-After", 0)), 20)
+                    except ValueError:
+                        attente = 20
+                time.sleep(attente)
                 continue
             detail = e.read()[:300].decode("utf-8", "replace")
             raise HttpError(f"HTTP {e.code} sur {court} : {detail}", e.code) from None

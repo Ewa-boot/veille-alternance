@@ -25,40 +25,13 @@
   "sources": {
     "labonnealternance": {
       "actif": true,
-      "romes": [
-        "M1801",
-        "M1802",
-        "M1816",
-        "M1822",
-        "M1827",
-        "M1830",
-        "M1843",
-        "M1854",
-        "M1876",
-        "M1879",
-        "M1812",
-        "M1817",
-        "M1819",
-        "M1833",
-        "M1844",
-        "M1856",
-        "M1866",
-        "M1882",
-        "M1883",
-        "M1884",
-        "I1401",
-        "I1403",
-        "I1404",
-        "I1406",
-        "M1810",
-        "M1869",
-        "M1874",
-        "M1805",
-        "M1855",
-        "M1861",
-        "M1834"
-      ],
-      "_romes_aide": "Codes ROME 4.0 utilisés par La bonne alternance : systèmes & réseaux (M1801…M1879), cybersécurité (M1812…M1884), support (I1401…M1874), dév/DevOps/cloud (M1805, M1855, M1861, M1834)."
+      "romes": {
+        "Systèmes & réseaux": "M1801,M1802,M1816,M1822,M1827,M1830,M1843,M1854,M1876,M1879",
+        "Cybersécurité": "M1812,M1817,M1819,M1833,M1844,M1856,M1866,M1882,M1883,M1884",
+        "Support": "I1401,I1403,I1404,I1406,M1810,M1869,M1874",
+        "Dév/DevOps/cloud": "M1805,M1855,M1861,M1834"
+      },
+      "_romes_aide": "Codes ROME 4.0 utilisés par La bonne alternance, par famille. Une requête par famille et par département (la passerelle limite à 60 requêtes par minute)."
     },
     "francetravail": {
       "actif": true,

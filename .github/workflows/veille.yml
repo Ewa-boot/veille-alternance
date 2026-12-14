@@ -5,7 +5,12 @@ on:
     # Toutes les heures. GitHub compte en heure UTC : le contrôle ci-dessous
     # ne garde que 9 h à 18 h, heure de Paris (heure d'été comme d'hiver).
     - cron: "7 7-17 * * *"
-  workflow_dispatch: {}   # bouton « Run workflow » pour lancer une recherche à la main
+  workflow_dispatch:      # bouton « Run workflow » pour lancer une recherche à la main
+    inputs:
+      test_mail:
+        description: "Envoyer aussi un e-mail de test"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # enregistrer l'historique des offres (data/offres.db)
@@ -15,6 +20,9 @@ permissions:
 concurrency:
   group: veille-alternance
   cancel-in-progress: false
+
+env:
+  SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
 
 jobs:
   veille:
@@ -43,6 +51,7 @@ jobs:
           python-version: "3.12"
 
       - name: Rechercher les offres
+        id: recherche
         if: steps.heure.outputs.go == 'true'
         env:
           LBA_API_TOKEN: ${{ secrets.LBA_API_TOKEN }}
@@ -51,32 +60,36 @@ jobs:
         run: python -m alternance collecter --site
 
       - name: Enregistrer l'historique
-        if: steps.heure.outputs.go == 'true'
+        if: steps.recherche.outcome == 'success'
         run: |
           git config user.name "veille-alternance"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/offres.db
-          git diff --cached --quiet || git commit -m "Mise à jour des offres"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Mise à jour des offres"
+            git pull --rebase -X ours origin "${GITHUB_REF_NAME}" || true
+            git push
+          fi
 
-      - uses: actions/configure-pages@v5
-        if: steps.heure.outputs.go == 'true'
+      - name: Envoyer l'alerte par e-mail
+        if: ${{ !cancelled() && steps.recherche.outcome == 'success' }}
+        env:
+          MAIL_EXPEDITEUR: ${{ secrets.MAIL_EXPEDITEUR }}
+          MAIL_MOT_DE_PASSE: ${{ secrets.MAIL_MOT_DE_PASSE }}
+          MAIL_DESTINATAIRE: ${{ secrets.MAIL_DESTINATAIRE }}
+        run: |
+          if [ "${{ inputs.test_mail }}" = "true" ]; then python -m alternance tester-mail; fi
+          python -m alternance envoyer-mail
 
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.heure.outputs.go == 'true'
+      - uses: actions/configure-pages@v6
+        if: ${{ !cancelled() && steps.recherche.outcome == 'success' }}
+
+      - uses: actions/upload-pages-artifact@v5
+        if: ${{ !cancelled() && steps.recherche.outcome == 'success' }}
         with:
           path: sortie/site
 
       - name: Publier le tableau de bord
         id: publication
-        if: steps.heure.outputs.go == 'true'
-        uses: actions/deploy-pages@v4
-
-      - name: Envoyer l'alerte par e-mail
-        if: steps.heure.outputs.go == 'true'
-        env:
-          MAIL_EXPEDITEUR: ${{ secrets.MAIL_EXPEDITEUR }}
-          MAIL_MOT_DE_PASSE: ${{ secrets.MAIL_MOT_DE_PASSE }}
-          MAIL_DESTINATAIRE: ${{ secrets.MAIL_DESTINATAIRE }}
-          SITE_URL: ${{ steps.publication.outputs.page_url }}
-        run: python -m alternance envoyer-mail
+        if: ${{ !cancelled() && steps.recherche.outcome == 'success' }}
+        uses: actions/deploy-pages@v5

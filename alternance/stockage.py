@@ -17,6 +17,38 @@ class Base:
             "CREATE TABLE IF NOT EXISTS offres (cle TEXT PRIMARY KEY, data TEXT NOT NULL, "
             "premiere_vue TEXT NOT NULL, derniere_vue TEXT NOT NULL)"
         )
+        # sites carrières détectés automatiquement et cache des coordonnées des villes
+        self.cx.execute("CREATE TABLE IF NOT EXISTS ats (nom TEXT PRIMARY KEY, data TEXT, date TEXT NOT NULL)")
+        self.cx.execute("CREATE TABLE IF NOT EXISTS geo (cle TEXT PRIMARY KEY, lat REAL, lon REAL, date TEXT NOT NULL)")
+        self.cx.commit()
+
+    # --- sites carrières détectés -------------------------------------------------
+    def ats_charger(self) -> dict[str, dict]:
+        """{nom de l'entreprise: {"ats": {...} ou None, "date": "AAAA-MM-JJ", ...}}"""
+        res = {}
+        for nom, data, d in self.cx.execute("SELECT nom, data, date FROM ats"):
+            info = json.loads(data) if data else {}
+            info["date"] = d
+            res[nom] = info
+        return res
+
+    def ats_enregistrer(self, resultats: dict[str, dict]) -> None:
+        aujourd_hui = date.today().isoformat()
+        with self.cx:
+            for nom, info in resultats.items():
+                self.cx.execute("INSERT OR REPLACE INTO ats VALUES (?,?,?)",
+                                (nom, json.dumps(info, ensure_ascii=False), aujourd_hui))
+
+    # --- cache de géolocalisation --------------------------------------------------
+    def geo_lire(self, cle: str):
+        """None si inconnu ; (None, None) si déjà cherché sans succès ; sinon (lat, lon)."""
+        r = self.cx.execute("SELECT lat, lon FROM geo WHERE cle=?", (cle,)).fetchone()
+        return None if r is None else (r[0], r[1])
+
+    def geo_ecrire(self, cle: str, lat, lon) -> None:
+        with self.cx:
+            self.cx.execute("INSERT OR REPLACE INTO geo VALUES (?,?,?,?)",
+                            (cle, lat, lon, date.today().isoformat()))
 
     def enregistrer(self, offres: list[Offre]) -> list[Offre]:
         """Enregistre les offres et renvoie celles qui n'avaient jamais été vues."""

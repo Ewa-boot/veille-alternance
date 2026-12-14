@@ -22,6 +22,8 @@
   },
   "rayon_defaut_km": 30,
   "rayon_collecte_km": 100,
+  "detection_auto_jours": 7,
+  "geolocaliser": true,
   "sources": {
     "labonnealternance": {
       "actif": true,
@@ -51,16 +53,17 @@
       "actif": true,
       "recherches": [
         "alternance",
-        "apprenti",
-        "apprenticeship"
-      ]
+        "alternant",
+        "apprenti"
+      ],
+      "_aide": "Sites carrières détectés automatiquement chaque semaine (voir le journal, rubrique « sites carrières »). Pour forcer une entreprise, remplir son champ \"ats\"."
     },
     "smartrecruiters": {
       "actif": true,
       "recherches": [
         "alternance",
-        "apprenti",
-        "apprenticeship"
+        "alternant",
+        "apprenti"
       ]
     }
   },
@@ -70,7 +73,7 @@
       "cac40": true,
       "secteur": "Hôtellerie",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://careers.accor.com",
       "ats": null
     },
     {
@@ -78,7 +81,7 @@
       "cac40": true,
       "secteur": "Industrie",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.airliquide.com/fr/carrieres",
       "ats": null
     },
     {
@@ -89,7 +92,7 @@
         "airbus defence",
         "airbus helicopters"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.airbus.com/en/careers",
       "ats": null
     },
     {
@@ -97,7 +100,7 @@
       "cac40": true,
       "secteur": "Industrie",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://corporate.arcelormittal.com/careers",
       "ats": null
     },
     {
@@ -108,7 +111,7 @@
         "axa france",
         "axa group operations"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.axa.com/fr/carrieres",
       "ats": null
     },
     {
@@ -120,7 +123,7 @@
         "bnp paribas cardif",
         "bnp paribas personal finance"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://group.bnpparibas/emploi-carriere/toutes-offres-emploi",
       "ats": null
     },
     {
@@ -133,7 +136,7 @@
         "colas",
         "equans"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.bouygues.com/carrieres/",
       "ats": null
     },
     {
@@ -141,7 +144,7 @@
       "cac40": true,
       "secteur": "Services",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://group.bureauveritas.com/fr/carrieres",
       "ats": null
     },
     {
@@ -152,7 +155,7 @@
         "sogeti",
         "capgemini engineering"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.capgemini.com/fr-fr/carrieres/",
       "ats": null
     },
     {
@@ -160,7 +163,7 @@
       "cac40": true,
       "secteur": "Distribution",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.recrute.carrefour.fr",
       "ats": null
     },
     {
@@ -174,7 +177,7 @@
         "credit agricole cib",
         "caceis"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://groupecreditagricole.jobs",
       "ats": null
     },
     {
@@ -182,7 +185,7 @@
       "cac40": true,
       "secteur": "Agroalimentaire",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://careers.danone.com",
       "ats": null
     },
     {
@@ -193,7 +196,7 @@
         "dassault systemes",
         "3ds"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.3ds.com/fr/careers",
       "ats": null
     },
     {
@@ -201,7 +204,7 @@
       "cac40": true,
       "secteur": "Services",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.edenred.com/fr/carrieres",
       "ats": null
     },
     {
@@ -211,7 +214,7 @@
       "alias": [
         "engie it"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://jobs.engie.com",
       "ats": null
     },
     {
@@ -221,7 +224,7 @@
       "alias": [
         "essilor"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.essilorluxottica.com/fr/carrieres",
       "ats": null
     },
     {
@@ -231,7 +234,7 @@
       "alias": [
         "eurofins"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://careers.eurofins.com",
       "ats": null
     },
     {
@@ -239,7 +242,7 @@
       "cac40": true,
       "secteur": "Finance",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.euronext.com/en/about/careers",
       "ats": null
     },
     {
@@ -249,7 +252,7 @@
       "alias": [
         "hermes"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.hermes.com/fr/fr/story/careers/",
       "ats": null
     },
     {
@@ -259,7 +262,7 @@
       "alias": [
         "gucci"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.kering.com/fr/talent/",
       "ats": null
     },
     {
@@ -267,7 +270,7 @@
       "cac40": true,
       "secteur": "Industrie",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.legrandgroup.com/fr/carrieres",
       "ats": null
     },
     {
@@ -278,7 +281,7 @@
         "l oreal",
         "loreal"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://careers.loreal.com",
       "ats": null
     },
     {
@@ -291,7 +294,7 @@
         "christian dior",
         "moet hennessy"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.lvmh.fr/talents/",
       "ats": null
     },
     {
@@ -299,7 +302,7 @@
       "cac40": true,
       "secteur": "Industrie",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://recrutement.michelin.fr",
       "ats": null
     },
     {
@@ -311,7 +314,7 @@
         "orange cyberdefense",
         "orange france"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://orange.jobs",
       "ats": null
     },
     {
@@ -319,7 +322,7 @@
       "cac40": true,
       "secteur": "Spiritueux",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.pernod-ricard.com/fr/carrieres",
       "ats": null
     },
     {
@@ -330,7 +333,7 @@
         "publicis",
         "publicis sapient"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.publicisgroupe.com/fr/carrieres",
       "ats": null
     },
     {
@@ -340,7 +343,7 @@
       "alias": [
         "renault"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.renaultgroup.com/talents/",
       "ats": null
     },
     {
@@ -348,7 +351,7 @@
       "cac40": true,
       "secteur": "Aéronautique & défense",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.safran-group.com/fr/emplois",
       "ats": null
     },
     {
@@ -358,7 +361,7 @@
       "alias": [
         "saint gobain"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://joinus.saint-gobain.com",
       "ats": null
     },
     {
@@ -366,7 +369,7 @@
       "cac40": true,
       "secteur": "Santé",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://jobs.sanofi.com/fr",
       "ats": null
     },
     {
@@ -376,7 +379,7 @@
       "alias": [
         "schneider"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.se.com/fr/fr/about-us/careers/",
       "ats": null
     },
     {
@@ -387,7 +390,7 @@
         "societe generale",
         "boursorama"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://careers.societegenerale.com",
       "ats": null
     },
     {
@@ -397,7 +400,7 @@
       "alias": [
         "psa"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.stellantis.com/fr/carrieres",
       "ats": null
     },
     {
@@ -407,7 +410,7 @@
       "alias": [
         "st microelectronics"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.st.com/content/st_com/en/careers.html",
       "ats": null
     },
     {
@@ -418,7 +421,7 @@
         "thales services",
         "thales dis"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://careers.thalesgroup.com/fr",
       "ats": null
     },
     {
@@ -428,7 +431,7 @@
       "alias": [
         "total energies"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://jobs.totalenergies.com/fr_FR",
       "ats": null
     },
     {
@@ -439,7 +442,7 @@
         "unibail",
         "urw"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.urw.com/careers",
       "ats": null
     },
     {
@@ -447,7 +450,7 @@
       "cac40": true,
       "secteur": "Environnement",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.jobs.veolia.com/fr",
       "ats": null
     },
     {
@@ -460,7 +463,7 @@
         "vinci construction",
         "vinci autoroutes"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://jobs.vinci.com/fr",
       "ats": null
     },
     {
@@ -473,7 +476,7 @@
         "framatome",
         "electricite de france"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.edf.fr/edf-recrute",
       "ats": null
     },
     {
@@ -485,7 +488,7 @@
         "sncf voyageurs",
         "sncf connect"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.emploi.sncf.com",
       "ats": null
     },
     {
@@ -493,7 +496,7 @@
       "cac40": false,
       "secteur": "Transport",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.ratp.fr/groupe-ratp/recrutement",
       "ats": null
     },
     {
@@ -505,7 +508,7 @@
         "docaposte",
         "la banque postale"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.laposterecrute.fr",
       "ats": null
     },
     {
@@ -513,7 +516,7 @@
       "cac40": false,
       "secteur": "Services numériques",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.soprasteria.fr/carrieres",
       "ats": null
     },
     {
@@ -523,7 +526,7 @@
       "alias": [
         "eviden"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://atos.net/fr/carrieres",
       "ats": null
     },
     {
@@ -533,7 +536,7 @@
       "alias": [
         "altice"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.alticefrance.com/carrieres",
       "ats": null
     },
     {
@@ -546,7 +549,7 @@
         "free pro",
         "scaleway"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.iliad.fr/fr/recrutement",
       "ats": null
     },
     {
@@ -554,7 +557,7 @@
       "cac40": false,
       "secteur": "Défense",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.naval-group.com/fr/carrieres",
       "ats": null
     },
     {
@@ -562,7 +565,7 @@
       "cac40": false,
       "secteur": "Défense",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.mbda-careers.fr",
       "ats": null
     },
     {
@@ -570,7 +573,7 @@
       "cac40": false,
       "secteur": "Aéronautique",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.dassault-aviation.com/fr/groupe/carrieres/",
       "ats": null
     },
     {
@@ -578,7 +581,7 @@
       "cac40": false,
       "secteur": "Ferroviaire",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.alstom.com/fr/carrieres",
       "ats": null
     },
     {
@@ -591,7 +594,7 @@
         "banque populaire",
         "caisse d epargne"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://recrutement.groupebpce.com",
       "ats": null
     },
     {
@@ -603,7 +606,7 @@
         "cic",
         "euro-information"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://recrutement.creditmutuel.fr",
       "ats": null
     },
     {
@@ -613,7 +616,7 @@
       "alias": [
         "air france"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://recrutement.airfrance.com",
       "ats": null
     },
     {
@@ -621,7 +624,7 @@
       "cac40": false,
       "secteur": "Spatial",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://www.ariane.group/fr/carrieres/",
       "ats": null
     },
     {
@@ -629,7 +632,7 @@
       "cac40": false,
       "secteur": "Logiciel",
       "alias": [],
-      "site_carrieres": "",
+      "site_carrieres": "https://jobs.amadeus.com",
       "ats": null
     },
     {
@@ -639,7 +642,7 @@
       "alias": [
         "ovh"
       ],
-      "site_carrieres": "",
+      "site_carrieres": "https://careers.ovhcloud.com",
       "ats": null
     }
   ]

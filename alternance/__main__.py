@@ -17,7 +17,7 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-from . import alerte, courriel, filtres
+from . import alerte, courriel, detection, filtres, geo
 from .models import Offre
 from .rapport import exporter_csv, generer_html
 from .sources import SOURCES, SourceNonConfiguree
@@ -79,8 +79,37 @@ def charger_config(chemin: Path) -> dict:
         return json.load(f)
 
 
-def collecter(cfg: dict, noms: list[str] | None) -> list[Offre]:
+def preparer_entreprises(cfg: dict, base: Base, forcer=False) -> list[dict]:
+    """Ajoute aux entreprises les sites carrières détectés (détection relancée s'ils sont périmés)."""
+    from datetime import date, timedelta
     entreprises = cfg["entreprises"]
+    connus = base.ats_charger()
+    limite = (date.today() - timedelta(days=cfg.get("detection_auto_jours", 7))).isoformat()
+    a_tester = [e for e in entreprises if not e.get("ats")
+                and (forcer or e["nom"] not in connus or connus[e["nom"]]["date"] < limite)]
+    if a_tester:
+        log("\n▶ sites carrières")
+        res = detection.detecter(a_tester, log, budget_s=cfg.get("detection_budget_s", 600))
+        if any(r.get("ats") or r.get("pages") for r in res.values()):
+            base.ats_enregistrer(res)
+            connus.update(res)
+        else:  # aucun site joignable : sans doute une panne réseau, on réessaiera à la prochaine recherche
+            log("  ! aucun site carrières joignable : nouvelle tentative à la prochaine recherche.")
+    trouves = [f"{n} ({detection.decrire(i.get('ats'))})" for n, i in connus.items() if i.get("ats")]
+    if trouves and not a_tester:
+        log(f"\nSites carrières lus directement : {', '.join(sorted(trouves))}")
+    return detection.fusionner(entreprises, connus)
+
+
+def collecter(cfg: dict, noms: list[str] | None, base: Base | None = None) -> list[Offre]:
+    entreprises = cfg["entreprises"]
+    sites = [n for n in ("workday", "smartrecruiters")
+             if (n in noms if noms else cfg["sources"].get(n, {}).get("actif", True))]
+    if base is not None and sites:
+        try:
+            entreprises = preparer_entreprises(cfg, base)
+        except Exception as e:  # la détection ne doit jamais empêcher la recherche
+            log(f"  ! détection des sites carrières impossible : {e}")
     annuaire = filtres.Annuaire(entreprises)
     retenues: dict[str, Offre] = {}
     for nom, module in SOURCES.items():
@@ -101,6 +130,11 @@ def collecter(cfg: dict, noms: list[str] | None) -> list[Offre]:
         except Exception as e:  # une source en panne ne doit pas bloquer les autres
             log(f"  ERREUR : {e}")
             continue
+        if base is not None and cfg.get("geolocaliser", True):
+            try:
+                geo.localiser(brutes, base, log, max_requetes=cfg.get("geolocalisation_max", 80))
+            except Exception as e:
+                log(f"  ! localisation impossible : {e}")
         gardees, rejets = [], Counter()
         for o in brutes:
             raison = filtres.evaluer(o, annuaire, cfg)
@@ -128,7 +162,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python -m alternance", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("commande", choices=["collecter", "rapport", "sources", "demo", "tester-alerte",
-                                        "tester-mail", "envoyer-mail"])
+                                        "tester-mail", "envoyer-mail", "detecter"])
     p.add_argument("--config", default=str(RACINE / "config.json"))
     p.add_argument("--source", action="append", choices=list(SOURCES),
                    help="limiter à une source (répétable)")
@@ -168,12 +202,17 @@ def main(argv=None) -> int:
             "francetravail": "prête" if os.environ.get("FT_CLIENT_ID") and os.environ.get("FT_CLIENT_SECRET")
             else "FT_CLIENT_ID / FT_CLIENT_SECRET manquants",
         }
+        ents = detection.fusionner(cfg["entreprises"], base.ats_charger())
         for ats in ("workday", "smartrecruiters"):
-            n = [e["nom"] for e in cfg["entreprises"] if (e.get("ats") or {}).get("type") == ats]
+            n = [e["nom"] for e in ents if (e.get("ats") or {}).get("type") == ats]
             etat[ats] = f"{len(n)} entreprise(s) : {', '.join(n)}" if n else "aucune entreprise configurée"
         for k, v in etat.items():
             actif = cfg["sources"].get(k, {}).get("actif", True)
             log(f"{k:18} {'' if actif else '[désactivée] '}{v}")
+        return 0
+
+    if a.commande == "detecter":
+        preparer_entreprises(cfg, base, forcer=True)
         return 0
 
     if a.commande in ("tester-mail", "envoyer-mail"):
@@ -199,7 +238,7 @@ def main(argv=None) -> int:
         log(f"Rapport d'exemple : {html}")
     else:
         if a.commande == "collecter":
-            offres = collecter(cfg, a.source)
+            offres = collecter(cfg, a.source, base)
             nouvelles = base.enregistrer(offres)
             log(f"\n✔ {len(offres)} offre(s) retenue(s), dont {len(nouvelles)} nouvelle(s).")
             (SORTIE / "nouvelles.json").write_text(

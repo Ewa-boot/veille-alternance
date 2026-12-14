@@ -57,3 +57,23 @@ def request_json(url, *, method="GET", params=None, data=None, headers=None,
             raise HttpError(f"Connexion impossible à {court} : {getattr(e, 'reason', e)}") from None
         except json.JSONDecodeError:
             raise HttpError(f"Réponse non JSON reçue de {court}") from None
+
+
+NAVIGATEUR = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+
+
+def request_text(url, *, timeout=20, max_octets=2_000_000):
+    """Télécharge une page web (HTML) et renvoie (url_finale, texte). Lève HttpError."""
+    req = urllib.request.Request(url, headers={
+        "User-Agent": NAVIGATEUR, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+        "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            brut = r.read(max_octets)
+            jeu = r.headers.get_content_charset() or "utf-8"
+            return r.geturl(), brut.decode(jeu, "replace")
+    except urllib.error.HTTPError as e:
+        raise HttpError(f"HTTP {e.code} sur {url}", e.code) from None
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+        raise HttpError(f"Connexion impossible à {url} : {getattr(e, 'reason', e)}") from None

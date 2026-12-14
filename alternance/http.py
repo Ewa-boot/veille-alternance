@@ -1,0 +1,53 @@
+"""Petit client HTTP JSON basé sur la bibliothèque standard (aucune dépendance)."""
+from __future__ import annotations
+
+import json
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+USER_AGENT = "veille-alternance/1.0 (+outil personnel de recherche d'alternance)"
+
+
+class HttpError(Exception):
+    def __init__(self, message, statut=None):
+        super().__init__(message)
+        self.statut = statut
+
+
+def request_json(url, *, method="GET", params=None, data=None, headers=None,
+                 form=False, timeout=30, retries=2):
+    if params:
+        url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params, doseq=True)
+    h = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    h.update(headers or {})
+    body = None
+    if data is not None:
+        if form:
+            body = urllib.parse.urlencode(data).encode()
+            h["Content-Type"] = "application/x-www-form-urlencoded"
+        else:
+            body = json.dumps(data).encode()
+            h["Content-Type"] = "application/json"
+
+    court = url.split("?")[0]
+    for tentative in range(retries + 1):
+        req = urllib.request.Request(url, data=body, headers=h, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                brut = r.read()
+                return json.loads(brut) if brut.strip() else None
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and tentative < retries:
+                time.sleep(2 * (tentative + 1))
+                continue
+            detail = e.read()[:300].decode("utf-8", "replace")
+            raise HttpError(f"HTTP {e.code} sur {court} : {detail}", e.code) from None
+        except (urllib.error.URLError, TimeoutError) as e:
+            if tentative < retries:
+                time.sleep(2 * (tentative + 1))
+                continue
+            raise HttpError(f"Connexion impossible à {court} : {getattr(e, 'reason', e)}") from None
+        except json.JSONDecodeError:
+            raise HttpError(f"Réponse non JSON reçue de {court}") from None

@@ -1,0 +1,650 @@
+{
+  "_aide": "Voir README.md. 'mode_annee' : 'large' (année cible confirmée OU non précisée) ou 'strict'. 'rayon_defaut_km' : rayon affiché à l'ouverture du tableau de bord ; 'rayon_collecte_km' : rayon maximum collecté (élargissable dans le tableau de bord jusqu'à cette valeur).",
+  "annee_cible": 2027,
+  "mode_annee": "large",
+  "garder_hors_groupes": false,
+  "masquer_apres_jours": 30,
+  "centre": {
+    "nom": "Paris",
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "code_insee": "75056",
+    "departements": [
+      "75",
+      "92",
+      "93",
+      "94",
+      "78",
+      "91",
+      "95",
+      "77"
+    ]
+  },
+  "rayon_defaut_km": 30,
+  "rayon_collecte_km": 100,
+  "sources": {
+    "labonnealternance": {
+      "actif": true,
+      "romes": [
+        "M1801",
+        "M1802",
+        "M1803",
+        "M1804",
+        "M1805",
+        "M1806",
+        "M1807",
+        "M1810",
+        "I1401"
+      ]
+    },
+    "francetravail": {
+      "actif": true,
+      "pages_max": 3,
+      "mots_cles": [
+        "cybersécurité",
+        "sécurité informatique",
+        "réseaux",
+        "systèmes",
+        "cloud",
+        "devops",
+        "infrastructure",
+        "administrateur"
+      ]
+    },
+    "workday": {
+      "actif": true,
+      "recherches": [
+        "alternance",
+        "apprenti",
+        "apprenticeship"
+      ]
+    },
+    "smartrecruiters": {
+      "actif": true,
+      "recherches": [
+        "alternance",
+        "apprenti",
+        "apprenticeship"
+      ]
+    }
+  },
+  "entreprises": [
+    {
+      "nom": "Accor",
+      "cac40": true,
+      "secteur": "Hôtellerie",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Air Liquide",
+      "cac40": true,
+      "secteur": "Industrie",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Airbus",
+      "cac40": true,
+      "secteur": "Aéronautique & défense",
+      "alias": [
+        "airbus defence",
+        "airbus helicopters"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "ArcelorMittal",
+      "cac40": true,
+      "secteur": "Industrie",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "AXA",
+      "cac40": true,
+      "secteur": "Assurance",
+      "alias": [
+        "axa france",
+        "axa group operations"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "BNP Paribas",
+      "cac40": true,
+      "secteur": "Banque",
+      "alias": [
+        "bnp",
+        "bnp paribas cardif",
+        "bnp paribas personal finance"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Bouygues",
+      "cac40": true,
+      "secteur": "BTP & télécoms",
+      "alias": [
+        "bouygues telecom",
+        "bouygues construction",
+        "colas",
+        "equans"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Bureau Veritas",
+      "cac40": true,
+      "secteur": "Services",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Capgemini",
+      "cac40": true,
+      "secteur": "Conseil & services numériques",
+      "alias": [
+        "sogeti",
+        "capgemini engineering"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Carrefour",
+      "cac40": true,
+      "secteur": "Distribution",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Crédit Agricole",
+      "cac40": true,
+      "secteur": "Banque",
+      "alias": [
+        "lcl",
+        "amundi",
+        "ca-gip",
+        "credit agricole cib",
+        "caceis"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Danone",
+      "cac40": true,
+      "secteur": "Agroalimentaire",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Dassault Systèmes",
+      "cac40": true,
+      "secteur": "Logiciel",
+      "alias": [
+        "dassault systemes",
+        "3ds"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Edenred",
+      "cac40": true,
+      "secteur": "Services",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Engie",
+      "cac40": true,
+      "secteur": "Énergie",
+      "alias": [
+        "engie it"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "EssilorLuxottica",
+      "cac40": true,
+      "secteur": "Santé",
+      "alias": [
+        "essilor"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Eurofins Scientific",
+      "cac40": true,
+      "secteur": "Laboratoires",
+      "alias": [
+        "eurofins"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Euronext",
+      "cac40": true,
+      "secteur": "Finance",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Hermès",
+      "cac40": true,
+      "secteur": "Luxe",
+      "alias": [
+        "hermes"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Kering",
+      "cac40": true,
+      "secteur": "Luxe",
+      "alias": [
+        "gucci"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Legrand",
+      "cac40": true,
+      "secteur": "Industrie",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "L'Oréal",
+      "cac40": true,
+      "secteur": "Cosmétique",
+      "alias": [
+        "l oreal",
+        "loreal"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "LVMH",
+      "cac40": true,
+      "secteur": "Luxe",
+      "alias": [
+        "louis vuitton",
+        "sephora",
+        "christian dior",
+        "moet hennessy"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Michelin",
+      "cac40": true,
+      "secteur": "Industrie",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Orange",
+      "cac40": true,
+      "secteur": "Télécoms",
+      "alias": [
+        "orange business",
+        "orange cyberdefense",
+        "orange france"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Pernod Ricard",
+      "cac40": true,
+      "secteur": "Spiritueux",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Publicis Groupe",
+      "cac40": true,
+      "secteur": "Communication",
+      "alias": [
+        "publicis",
+        "publicis sapient"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Renault Group",
+      "cac40": true,
+      "secteur": "Automobile",
+      "alias": [
+        "renault"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Safran",
+      "cac40": true,
+      "secteur": "Aéronautique & défense",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Saint-Gobain",
+      "cac40": true,
+      "secteur": "Matériaux",
+      "alias": [
+        "saint gobain"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Sanofi",
+      "cac40": true,
+      "secteur": "Santé",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Schneider Electric",
+      "cac40": true,
+      "secteur": "Industrie & énergie",
+      "alias": [
+        "schneider"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Société Générale",
+      "cac40": true,
+      "secteur": "Banque",
+      "alias": [
+        "societe generale",
+        "boursorama"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Stellantis",
+      "cac40": true,
+      "secteur": "Automobile",
+      "alias": [
+        "psa"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "STMicroelectronics",
+      "cac40": true,
+      "secteur": "Semi-conducteurs",
+      "alias": [
+        "st microelectronics"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Thales",
+      "cac40": true,
+      "secteur": "Défense & cybersécurité",
+      "alias": [
+        "thales services",
+        "thales dis"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "TotalEnergies",
+      "cac40": true,
+      "secteur": "Énergie",
+      "alias": [
+        "total energies"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Unibail-Rodamco-Westfield",
+      "cac40": true,
+      "secteur": "Immobilier",
+      "alias": [
+        "unibail",
+        "urw"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Veolia",
+      "cac40": true,
+      "secteur": "Environnement",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Vinci",
+      "cac40": true,
+      "secteur": "BTP & concessions",
+      "alias": [
+        "vinci energies",
+        "axians",
+        "vinci construction",
+        "vinci autoroutes"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "EDF",
+      "cac40": false,
+      "secteur": "Énergie",
+      "alias": [
+        "enedis",
+        "rte",
+        "framatome",
+        "electricite de france"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "SNCF",
+      "cac40": false,
+      "secteur": "Transport",
+      "alias": [
+        "sncf reseau",
+        "sncf voyageurs",
+        "sncf connect"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "RATP",
+      "cac40": false,
+      "secteur": "Transport",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "La Poste",
+      "cac40": false,
+      "secteur": "Services",
+      "alias": [
+        "groupe la poste",
+        "docaposte",
+        "la banque postale"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Sopra Steria",
+      "cac40": false,
+      "secteur": "Services numériques",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Atos",
+      "cac40": false,
+      "secteur": "Services numériques",
+      "alias": [
+        "eviden"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "SFR",
+      "cac40": false,
+      "secteur": "Télécoms",
+      "alias": [
+        "altice"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Iliad (Free)",
+      "cac40": false,
+      "secteur": "Télécoms",
+      "alias": [
+        "iliad",
+        "free mobile",
+        "free pro",
+        "scaleway"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Naval Group",
+      "cac40": false,
+      "secteur": "Défense",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "MBDA",
+      "cac40": false,
+      "secteur": "Défense",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Dassault Aviation",
+      "cac40": false,
+      "secteur": "Aéronautique",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Alstom",
+      "cac40": false,
+      "secteur": "Ferroviaire",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Groupe BPCE",
+      "cac40": false,
+      "secteur": "Banque",
+      "alias": [
+        "bpce",
+        "natixis",
+        "banque populaire",
+        "caisse d epargne"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Crédit Mutuel",
+      "cac40": false,
+      "secteur": "Banque",
+      "alias": [
+        "credit mutuel",
+        "cic",
+        "euro-information"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Air France-KLM",
+      "cac40": false,
+      "secteur": "Transport aérien",
+      "alias": [
+        "air france"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "ArianeGroup",
+      "cac40": false,
+      "secteur": "Spatial",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "Amadeus",
+      "cac40": false,
+      "secteur": "Logiciel",
+      "alias": [],
+      "site_carrieres": "",
+      "ats": null
+    },
+    {
+      "nom": "OVHcloud",
+      "cac40": false,
+      "secteur": "Cloud",
+      "alias": [
+        "ovh"
+      ],
+      "site_carrieres": "",
+      "ats": null
+    }
+  ]
+}

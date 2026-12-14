@@ -1,0 +1,82 @@
+name: Veille alternance
+
+on:
+  schedule:
+    # Toutes les heures. GitHub compte en heure UTC : le contrôle ci-dessous
+    # ne garde que 9 h à 18 h, heure de Paris (heure d'été comme d'hiver).
+    - cron: "7 7-17 * * *"
+  workflow_dispatch: {}   # bouton « Run workflow » pour lancer une recherche à la main
+
+permissions:
+  contents: write   # enregistrer l'historique des offres (data/offres.db)
+  pages: write      # publier le tableau de bord
+  id-token: write
+
+concurrency:
+  group: veille-alternance
+  cancel-in-progress: false
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - name: Vérifier l'heure (9 h – 18 h, heure de Paris)
+        id: heure
+        run: |
+          h=$(TZ=Europe/Paris date +%-H)
+          if [ "${{ github.event_name }}" != "schedule" ] || { [ "$h" -ge 9 ] && [ "$h" -le 18 ]; }; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Il est ${h} h à Paris : pas de recherche."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.heure.outputs.go == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.heure.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Rechercher les offres
+        if: steps.heure.outputs.go == 'true'
+        env:
+          LBA_API_TOKEN: ${{ secrets.LBA_API_TOKEN }}
+          FT_CLIENT_ID: ${{ secrets.FT_CLIENT_ID }}
+          FT_CLIENT_SECRET: ${{ secrets.FT_CLIENT_SECRET }}
+        run: python -m alternance collecter --site
+
+      - name: Enregistrer l'historique
+        if: steps.heure.outputs.go == 'true'
+        run: |
+          git config user.name "veille-alternance"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/offres.db
+          git diff --cached --quiet || git commit -m "Mise à jour des offres"
+          git push
+
+      - uses: actions/configure-pages@v5
+        if: steps.heure.outputs.go == 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.heure.outputs.go == 'true'
+        with:
+          path: sortie/site
+
+      - name: Publier le tableau de bord
+        id: publication
+        if: steps.heure.outputs.go == 'true'
+        uses: actions/deploy-pages@v4
+
+      - name: Envoyer l'alerte par e-mail
+        if: steps.heure.outputs.go == 'true'
+        env:
+          MAIL_EXPEDITEUR: ${{ secrets.MAIL_EXPEDITEUR }}
+          MAIL_MOT_DE_PASSE: ${{ secrets.MAIL_MOT_DE_PASSE }}
+          MAIL_DESTINATAIRE: ${{ secrets.MAIL_DESTINATAIRE }}
+          SITE_URL: ${{ steps.publication.outputs.page_url }}
+        run: python -m alternance envoyer-mail
